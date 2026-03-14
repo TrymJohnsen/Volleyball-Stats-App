@@ -8,6 +8,7 @@ import Index from "./pages/Index";
 import Schedule from "./pages/Schedule";
 import Stats from "./pages/Stats";
 import Gallery from "./pages/Gallery";
+import Overheard from "./pages/Overheard";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -24,6 +25,7 @@ const App = () => (
             <Route path="/schedule" element={<Schedule />} />
             <Route path="/stats" element={<Stats />} />
             <Route path="/gallery" element={<Gallery />} />
+            <Route path="/overheard" element={<Overheard />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Layout>

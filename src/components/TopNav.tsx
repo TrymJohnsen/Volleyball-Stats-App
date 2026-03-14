@@ -5,6 +5,7 @@ const navItems = [
   { to: "/schedule", label: "Kamper" },
   { to: "/stats", label: "Stats" },
   { to: "/gallery", label: "Galleri" },
+  { to: "/overheard", label: "Overhørt" },
 ];
 
 const TopNav = () => {

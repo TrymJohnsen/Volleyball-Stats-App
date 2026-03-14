@@ -1,11 +1,12 @@
 import { Link, useLocation } from "react-router-dom";
-import { Home, Calendar, Trophy, Image } from "lucide-react";
+import { Home, Calendar, Trophy, Image, MessageCircle } from "lucide-react";
 
 const navItems = [
   { to: "/", icon: Home, label: "Hjem" },
   { to: "/schedule", icon: Calendar, label: "Kamper" },
   { to: "/stats", icon: Trophy, label: "Stats" },
   { to: "/gallery", icon: Image, label: "Bilder" },
+  { to: "/overheard", icon: MessageCircle, label: "Overhørt" },
 ];
 
 const BottomNav = () => {
