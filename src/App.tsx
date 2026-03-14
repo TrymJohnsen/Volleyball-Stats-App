@@ -8,6 +8,7 @@ import Index from "./pages/Index";
 import Schedule from "./pages/Schedule";
 import Stats from "./pages/Stats";
 import Gallery from "./pages/Gallery";
+import Overheard from "./pages/Overheard";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
