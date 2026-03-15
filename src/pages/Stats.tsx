@@ -264,19 +264,6 @@ const Stats = () => {
                       {poll.question}
                     </h3>
 
-                    {/* Add team */}
-                    <div className="mb-3">
-                      <AddTeamInput
-                        existingTeams={poll.options.map((o) => o.label)}
-                        onAdd={(team) => addPollTeam(pi, team)}
-                        placeholder="Legg til lag for denne avstemningen..."
-                      />
-                    </div>
-
-                    {poll.options.length === 0 && (
-                      <p className="text-xs text-muted-foreground py-2">Ingen lag lagt til ennå — legg til et lag ovenfor!</p>
-                    )}
-
                     <div className="space-y-2">
                       {poll.options.map((opt, oi) => {
                         const pct = totalVotes > 0 ? Math.round((opt.votes / totalVotes) * 100) : 0;
