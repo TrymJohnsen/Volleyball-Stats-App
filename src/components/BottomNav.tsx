@@ -1,12 +1,10 @@
 import { Link, useLocation } from "react-router-dom";
-import { Home, Calendar, Trophy, Image, MessageCircle } from "lucide-react";
+import { Home, MessageCircle, BarChart3 } from "lucide-react";
 
 const navItems = [
   { to: "/", icon: Home, label: "Hjem" },
-  { to: "/schedule", icon: Calendar, label: "Kamper" },
-  { to: "/stats", icon: Trophy, label: "Stats" },
-  { to: "/gallery", icon: Image, label: "Bilder" },
   { to: "/overheard", icon: MessageCircle, label: "Overhørt" },
+  { to: "/stats", icon: BarChart3, label: "Stats" },
 ];
 
 const BottomNav = () => {
@@ -22,10 +20,10 @@ const BottomNav = () => {
               key={to}
               to={to}
               className={`flex flex-col items-center gap-0.5 px-3 py-1 text-xs font-medium transition-colors ${
-                active ? "text-primary" : "text-muted-foreground hover:text-foreground"
+                active ? "text-accent" : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              <Icon className={`h-5 w-5 ${active ? "text-accent" : ""}`} />
+              <Icon className="h-5 w-5" />
               {label}
             </Link>
           );
