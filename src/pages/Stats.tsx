@@ -43,18 +43,23 @@ interface HeroEntry {
 }
 
 /* ── Initial data (empty — users add teams) ── */
+const TEAMS = [
+  "Kull 1", "Kull 2", "Kull 3", "Kull 4",
+  "Kull 5", "Kull 6", "Kull 7", "Kull 8",
+];
+
 const initialPolls: Poll[] = [
   {
     question: "Beste drakter? 👕",
-    options: [],
+    options: TEAMS.map((t) => ({ label: t, votes: 0 })),
   },
   {
     question: "Helgens mest kreative oppvarming? 🤸",
-    options: [],
+    options: TEAMS.map((t) => ({ label: t, votes: 0 })),
   },
   {
     question: "Årets comeback? 🔥",
-    options: [],
+    options: TEAMS.map((t) => ({ label: t, votes: 0 })),
   },
 ];
 
