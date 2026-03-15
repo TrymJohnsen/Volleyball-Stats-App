@@ -33,8 +33,8 @@ const Overheard = () => {
   return (
     <div className="container py-8 pb-24">
       <div className="mb-2 flex items-center gap-3">
-        <MessageCircle className="h-8 w-8 text-accent" />
-        <h1 className="font-display text-3xl font-black text-foreground">Saga Overhørt</h1>
+        <MessageCircle className="h-8 w-8 text-primary" />
+        <h1 className="font-display text-3xl font-bold text-foreground">Saga Overhørt</h1>
       </div>
       <p className="mb-6 text-sm text-muted-foreground">
         Hørte du noe morsomt? Del det med resten! 🤫
@@ -62,7 +62,7 @@ const Overheard = () => {
           <button
             type="submit"
             disabled={!newQuote.trim()}
-            className="flex items-center gap-2 rounded-lg bg-accent px-5 py-2 text-sm font-bold text-accent-foreground transition-all hover:bg-accent/90 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex items-center gap-2 rounded-lg bg-accent px-5 py-2 text-sm font-bold text-accent-foreground transition-all hover:bg-accent/90 disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <Send className="h-4 w-4" />
             Del
@@ -76,9 +76,9 @@ const Overheard = () => {
         {quotes.map((q) => (
           <div
             key={q.id}
-            className="group relative rounded-xl border border-border bg-card p-5 shadow-sm transition-all hover:shadow-md"
+            className="group relative rounded-xl border border-border bg-card p-5 shadow-sm transition-all hover:border-primary/30 hover:shadow-md"
           >
-            <Quote className="absolute right-4 top-4 h-6 w-6 text-accent/20" />
+            <Quote className="absolute right-4 top-4 h-6 w-6 text-primary/15" />
             <p className="mb-3 font-display text-lg font-semibold text-foreground leading-relaxed">
               &ldquo;{q.text}&rdquo;
             </p>

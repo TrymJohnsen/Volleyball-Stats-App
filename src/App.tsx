@@ -5,9 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Layout from "./components/Layout";
 import Index from "./pages/Index";
-import Schedule from "./pages/Schedule";
 import Stats from "./pages/Stats";
-import Gallery from "./pages/Gallery";
 import Overheard from "./pages/Overheard";
 import NotFound from "./pages/NotFound";
 
@@ -22,9 +20,7 @@ const App = () => (
         <Layout>
           <Routes>
             <Route path="/" element={<Index />} />
-            <Route path="/schedule" element={<Schedule />} />
             <Route path="/stats" element={<Stats />} />
-            <Route path="/gallery" element={<Gallery />} />
             <Route path="/overheard" element={<Overheard />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

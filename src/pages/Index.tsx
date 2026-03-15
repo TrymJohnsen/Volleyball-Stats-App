@@ -1,84 +1,54 @@
-import heroImage from "@/assets/hero-volleyball.jpg";
-import gallery1 from "@/assets/gallery-1.jpg";
-import gallery2 from "@/assets/gallery-2.jpg";
-import gallery3 from "@/assets/gallery-3.jpg";
-import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { Calendar, MapPin, Users } from "lucide-react";
+import { MessageCircle, BarChart3, Flame } from "lucide-react";
 
 const Index = () => {
   return (
-    <div>
+    <div className="container py-10 pb-24">
       {/* Hero */}
-      <section className="relative h-[70vh] min-h-[400px] overflow-hidden">
-        <img
-          src={heroImage}
-          alt="Volleyballspillere i aksjon"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/30 to-transparent" />
-        <div className="relative z-10 flex h-full flex-col items-center justify-end pb-12 text-center">
-          <h1 className="font-display text-4xl font-black tracking-tight text-primary-foreground md:text-6xl">
-            Volleyballtreffet 2026
-          </h1>
-          <p className="mt-2 font-display text-lg font-medium text-primary-foreground/80 md:text-xl">
-            Sagavoll Folkehøyskole
-          </p>
-          <div className="mt-6 flex gap-3">
-            <Button asChild size="lg" className="bg-accent text-accent-foreground font-display font-bold hover:bg-accent/90 transition-transform hover:scale-105 active:scale-95">
-              <Link to="/schedule">Se kampoppsett</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="border-primary-foreground/30 bg-primary-foreground/10 text-primary-foreground backdrop-blur hover:bg-primary-foreground/20 font-display">
-              <Link to="/gallery">Bilder</Link>
-            </Button>
+      <div className="mb-10 text-center animate-fade-in">
+        <h1 className="font-display text-5xl font-bold tracking-tight text-foreground md:text-7xl">
+          Holy <span className="text-accent">Gossip</span>
+        </h1>
+        <p className="mt-3 text-sm text-muted-foreground">
+          Sagavoll Volleyballtreff · Alt som skjer utenfor banen 🔥
+        </p>
+      </div>
+
+      {/* Navigation cards */}
+      <div className="grid gap-4 md:grid-cols-2 max-w-xl mx-auto">
+        <Link
+          to="/overheard"
+          className="group flex items-start gap-4 rounded-xl border border-border bg-card p-6 shadow-sm transition-all hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5"
+        >
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary/20">
+            <MessageCircle className="h-6 w-6" />
           </div>
-        </div>
-      </section>
+          <div>
+            <h2 className="font-display text-lg font-bold text-foreground">Saga Overhørt</h2>
+            <p className="text-xs text-muted-foreground">Hørte du noe morsomt? Del det med resten 🤫</p>
+          </div>
+        </Link>
 
-      {/* Info cards */}
-      <section className="container py-12">
-        <div className="grid gap-4 md:grid-cols-3">
-          {[
-            { icon: Calendar, title: "Når?", text: "14.–16. mars 2026" },
-            { icon: MapPin, title: "Hvor?", text: "Sagavoll Folkehøyskole, Gvarv" },
-            { icon: Users, title: "For hvem?", text: "Alle folkehøyskolelag er velkomne!" },
-          ].map(({ icon: Icon, title, text }) => (
-            <div
-              key={title}
-              className="flex items-start gap-4 rounded-xl bg-card p-6 shadow-sm border border-border animate-bounce-in"
-            >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <Icon className="h-5 w-5" />
-              </div>
-              <div>
-                <h3 className="font-display font-bold text-foreground">{title}</h3>
-                <p className="text-sm text-muted-foreground">{text}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+        <Link
+          to="/stats"
+          className="group flex items-start gap-4 rounded-xl border border-border bg-card p-6 shadow-sm transition-all hover:border-accent/50 hover:shadow-lg hover:shadow-accent/5"
+        >
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent transition-colors group-hover:bg-accent/20">
+            <BarChart3 className="h-6 w-6" />
+          </div>
+          <div>
+            <h2 className="font-display text-lg font-bold text-foreground">Fun Stats</h2>
+            <p className="text-xs text-muted-foreground">Stem, legg til lag, og se hvem som vinner 🏆</p>
+          </div>
+        </Link>
+      </div>
 
-      {/* Gallery preview */}
-      <section className="container pb-12">
-        <div className="mb-6 flex items-center justify-between">
-          <h2 className="font-display text-2xl font-bold text-foreground">Fra tidligere treff</h2>
-          <Link to="/gallery" className="text-sm font-semibold text-accent hover:underline">
-            Se alle →
-          </Link>
-        </div>
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-          {[gallery1, gallery2, gallery3].map((src, i) => (
-            <div key={i} className="overflow-hidden rounded-xl">
-              <img
-                src={src}
-                alt={`Bilde fra volleyballtreffet ${i + 1}`}
-                className="aspect-square w-full object-cover transition-transform hover:scale-105"
-              />
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* Tagline */}
+      <div className="mt-12 flex items-center justify-center gap-2 text-muted-foreground">
+        <Flame className="h-4 w-4 text-accent" />
+        <p className="text-xs">Hva skjer egentlig på Sagavoll?</p>
+        <Flame className="h-4 w-4 text-accent" />
+      </div>
     </div>
   );
 };
