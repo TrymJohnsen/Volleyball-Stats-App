@@ -163,14 +163,7 @@ const Stats = () => {
   const toggleSection = (key: string) =>
     setOpenSections((prev) => ({ ...prev, [key]: !prev[key] }));
 
-  /* Poll: add team as option */
-  const addPollTeam = (pollIdx: number, team: string) => {
-    setPolls((prev) =>
-      prev.map((p, i) =>
-        i === pollIdx ? { ...p, options: [...p.options, { label: team, votes: 0 }] } : p
-      )
-    );
-  };
+  /* Poll voting */
 
   const handleVote = (pollIdx: number, optIdx: number) => {
     if (voted[pollIdx] !== undefined) return;
