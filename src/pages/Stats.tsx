@@ -43,18 +43,23 @@ interface HeroEntry {
 }
 
 /* ── Initial data (empty — users add teams) ── */
+const TEAMS = [
+  "Kull 1", "Kull 2", "Kull 3", "Kull 4",
+  "Kull 5", "Kull 6", "Kull 7", "Kull 8",
+];
+
 const initialPolls: Poll[] = [
   {
     question: "Beste drakter? 👕",
-    options: [],
+    options: TEAMS.map((t) => ({ label: t, votes: 0 })),
   },
   {
     question: "Helgens mest kreative oppvarming? 🤸",
-    options: [],
+    options: TEAMS.map((t) => ({ label: t, votes: 0 })),
   },
   {
     question: "Årets comeback? 🔥",
-    options: [],
+    options: TEAMS.map((t) => ({ label: t, votes: 0 })),
   },
 ];
 
@@ -158,14 +163,7 @@ const Stats = () => {
   const toggleSection = (key: string) =>
     setOpenSections((prev) => ({ ...prev, [key]: !prev[key] }));
 
-  /* Poll: add team as option */
-  const addPollTeam = (pollIdx: number, team: string) => {
-    setPolls((prev) =>
-      prev.map((p, i) =>
-        i === pollIdx ? { ...p, options: [...p.options, { label: team, votes: 0 }] } : p
-      )
-    );
-  };
+  /* Poll voting */
 
   const handleVote = (pollIdx: number, optIdx: number) => {
     if (voted[pollIdx] !== undefined) return;
@@ -258,19 +256,6 @@ const Stats = () => {
                     <h3 className="mb-3 font-display text-base font-bold text-foreground">
                       {poll.question}
                     </h3>
-
-                    {/* Add team */}
-                    <div className="mb-3">
-                      <AddTeamInput
-                        existingTeams={poll.options.map((o) => o.label)}
-                        onAdd={(team) => addPollTeam(pi, team)}
-                        placeholder="Legg til lag for denne avstemningen..."
-                      />
-                    </div>
-
-                    {poll.options.length === 0 && (
-                      <p className="text-xs text-muted-foreground py-2">Ingen lag lagt til ennå — legg til et lag ovenfor!</p>
-                    )}
 
                     <div className="space-y-2">
                       {poll.options.map((opt, oi) => {
