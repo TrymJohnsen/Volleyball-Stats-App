@@ -30,8 +30,16 @@ interface HeroEntry {
 
 /* ── Initial data ── */
 const TEAMS = [
-  "Kull 1", "Kull 2", "Kull 3", "Kull 4",
-  "Kull 5", "Kull 6", "Kull 7", "Kull 8",
+  "Holy Fairplay", "Sprettende poteter", "Å-laget", "Kjuus siste",
+  "Koselaget", "Buas Stolthet", "Knutsens menn", "15/16-17/18",
+  "JCs einaste", "Hjalmars siste", "Liggeunderlaget", "Saga-Elite",
+  "Forlands første", "Kreds siste", "Bendiks siste", "Sjarmløse kara",
+  "Ragnvalds Stolthet", "Sindres siste", "Kjerstis Engler", "95/96",
+  "Smashing Ladies", "Kunne-vært-stipp-på-VF-jentene", "Slagavoll",
+  "Killer Bees", "Alt for PØA", "Asbjørns første", "Hello Titties",
+  "Serve the Lord", "Sagasukse", "Plan B", "Lars Helges første",
+  "Oles tøysete hestejenter", "19/21", "Hjalmars døtre",
+  "Mission unblockable", "Karsmashians",
 ];
 
 const initialPolls: Poll[] = [
