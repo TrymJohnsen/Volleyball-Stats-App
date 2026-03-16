@@ -3,8 +3,8 @@ import { Home, MessageCircle, BarChart3 } from "lucide-react";
 
 const navItems = [
   { to: "/", icon: Home, label: "Hjem" },
-  { to: "/overheard", icon: MessageCircle, label: "Overhørt" },
   { to: "/stats", icon: BarChart3, label: "Stats" },
+  { to: "/overheard", icon: MessageCircle, label: "Overhørt" },
 ];
 
 const BottomNav = () => {
