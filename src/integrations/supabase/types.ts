@@ -14,13 +14,105 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      crybaby_votes: {
+        Row: {
+          created_at: string
+          id: string
+          team_name: string
+          voter_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          team_name: string
+          voter_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          team_name?: string
+          voter_id?: string
+        }
+        Relationships: []
+      }
+      heroes: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          reason: string
+          team: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          reason: string
+          team?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          reason?: string
+          team?: string
+        }
+        Relationships: []
+      }
+      poll_votes: {
+        Row: {
+          created_at: string
+          id: string
+          poll_question: string
+          team_name: string
+          voter_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          poll_question: string
+          team_name: string
+          voter_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          poll_question?: string
+          team_name?: string
+          voter_id?: string
+        }
+        Relationships: []
+      }
+      team_counters: {
+        Row: {
+          category: string
+          count: number
+          id: string
+          team_name: string
+        }
+        Insert: {
+          category: string
+          count?: number
+          id?: string
+          team_name: string
+        }
+        Update: {
+          category?: string
+          count?: number
+          id?: string
+          team_name?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      adjust_team_counter: {
+        Args: { p_category: string; p_delta: number; p_team_name: string }
+        Returns: number
+      }
     }
     Enums: {
       [_ in never]: never
