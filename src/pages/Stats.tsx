@@ -1,14 +1,15 @@
 import { useState } from "react";
 import {
   Vote,
-  Bandage,
   Megaphone,
   Target,
   Trophy,
   ThumbsUp,
   Plus,
+  Minus,
   ChevronDown,
   ChevronUp,
+  Flame,
 } from "lucide-react";
 
 /* ── Types ── */
@@ -20,21 +21,6 @@ interface Poll {
   question: string;
   options: PollOption[];
 }
-interface InjuryEntry {
-  team: string;
-  stretches: number;
-  ankles: number;
-  voltaren: string;
-}
-interface RefComplaint {
-  team: string;
-  complaints: number;
-}
-interface ServiceEntry {
-  team: string;
-  aces: number;
-  intoNet: number;
-}
 interface HeroEntry {
   id: number;
   name: string;
@@ -42,7 +28,7 @@ interface HeroEntry {
   reason: string;
 }
 
-/* ── Initial data (empty — users add teams) ── */
+/* ── Initial data ── */
 const TEAMS = [
   "Kull 1", "Kull 2", "Kull 3", "Kull 4",
   "Kull 5", "Kull 6", "Kull 7", "Kull 8",
@@ -97,66 +83,28 @@ const SectionHeader = ({
   </button>
 );
 
-/* ── Add Team Input ── */
-const AddTeamInput = ({
-  existingTeams,
-  onAdd,
-  placeholder,
-}: {
-  existingTeams: string[];
-  onAdd: (team: string) => void;
-  placeholder?: string;
-}) => {
-  const [value, setValue] = useState("");
-  const normalized = value.trim().toLowerCase();
-  const alreadyExists = existingTeams.some((t) => t.toLowerCase() === normalized);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const trimmed = value.trim().slice(0, 60);
-    if (!trimmed || alreadyExists) return;
-    onAdd(trimmed);
-    setValue("");
-  };
-
-  return (
-    <form onSubmit={handleSubmit} className="flex gap-2">
-      <input
-        value={value}
-        onChange={(e) => setValue(e.target.value.slice(0, 60))}
-        placeholder={placeholder || "Legg til lag..."}
-        className="flex-1 rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
-      />
-      <button
-        type="submit"
-        disabled={!value.trim() || alreadyExists}
-        className="flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-bold text-primary-foreground transition-all hover:bg-primary/90 disabled:opacity-40 disabled:cursor-not-allowed"
-      >
-        <Plus className="h-4 w-4" />
-        Legg til
-      </button>
-      {alreadyExists && value.trim() && (
-        <span className="self-center text-xs text-accent">Finnes allerede</span>
-      )}
-    </form>
-  );
-};
-
 /* ── COMPONENT ── */
 const Stats = () => {
   const [polls, setPolls] = useState(initialPolls);
   const [voted, setVoted] = useState<Record<number, number>>({});
-  const [injuries, setInjuries] = useState<InjuryEntry[]>([]);
-  const [complaints, setComplaints] = useState<RefComplaint[]>([]);
-  const [service, setService] = useState<ServiceEntry[]>([]);
+  const [cryVotes, setCryVotes] = useState<Record<string, number>>(
+    Object.fromEntries(TEAMS.map((t) => [t, 0]))
+  );
+  const [cryVoted, setCryVoted] = useState(false);
+  const [intoNet, setIntoNet] = useState<Record<string, number>>(
+    Object.fromEntries(TEAMS.map((t) => [t, 0]))
+  );
+  const [setterDumps, setSetterDumps] = useState<Record<string, number>>(
+    Object.fromEntries(TEAMS.map((t) => [t, 0]))
+  );
   const [heroes, setHeroes] = useState<HeroEntry[]>([]);
   const [heroForm, setHeroForm] = useState({ name: "", team: "", reason: "" });
 
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
     polls: true,
-    injury: false,
-    ref: false,
-    service: false,
+    crybaby: false,
+    intoNet: false,
+    setterDump: false,
     heroes: false,
   });
 
@@ -164,7 +112,6 @@ const Stats = () => {
     setOpenSections((prev) => ({ ...prev, [key]: !prev[key] }));
 
   /* Poll voting */
-
   const handleVote = (pollIdx: number, optIdx: number) => {
     if (voted[pollIdx] !== undefined) return;
     setPolls((prev) =>
@@ -182,31 +129,21 @@ const Stats = () => {
     setVoted((prev) => ({ ...prev, [pollIdx]: optIdx }));
   };
 
-  /* Injury: add team */
-  const addInjuryTeam = (team: string) => {
-    setInjuries((prev) => [...prev, { team, stretches: 0, ankles: 0, voltaren: "0" }]);
+  /* Sutrekoppen voting */
+  const handleCryVote = (team: string) => {
+    if (cryVoted) return;
+    setCryVotes((prev) => ({ ...prev, [team]: prev[team] + 1 }));
+    setCryVoted(true);
   };
 
-  /* Complaints: add team */
-  const addComplaintTeam = (team: string) => {
-    setComplaints((prev) => [...prev, { team, complaints: 0 }]);
+  /* Rett-i-nettet */
+  const adjustIntoNet = (team: string, delta: number) => {
+    setIntoNet((prev) => ({ ...prev, [team]: Math.max(0, prev[team] + delta) }));
   };
 
-  const incrementComplaint = (team: string) => {
-    setComplaints((prev) =>
-      prev.map((c) => (c.team === team ? { ...c, complaints: c.complaints + 1 } : c))
-    );
-  };
-
-  /* Service: add team */
-  const addServiceTeam = (team: string) => {
-    setService((prev) => [...prev, { team, aces: 0, intoNet: 0 }]);
-  };
-
-  const incrementService = (team: string, field: "aces" | "intoNet") => {
-    setService((prev) =>
-      prev.map((s) => (s.team === team ? { ...s, [field]: s[field] + 1 } : s))
-    );
+  /* Setter-dump */
+  const adjustSetterDump = (team: string, delta: number) => {
+    setSetterDumps((prev) => ({ ...prev, [team]: Math.max(0, prev[team] + delta) }));
   };
 
   /* Heroes */
@@ -225,7 +162,8 @@ const Stats = () => {
     setHeroForm({ name: "", team: "", reason: "" });
   };
 
-  const maxComplaints = complaints.length > 0 ? Math.max(...complaints.map((c) => c.complaints), 1) : 1;
+  const maxCry = Math.max(...Object.values(cryVotes), 1);
+  const totalCryVotes = Object.values(cryVotes).reduce((a, b) => a + b, 0);
 
   return (
     <div className="container py-8 pb-24">
@@ -233,7 +171,7 @@ const Stats = () => {
         Fun Stats <span className="text-accent">🔥</span>
       </h1>
       <p className="mb-6 text-sm text-muted-foreground">
-        Legg til lag og stem — alt det viktige som IKKE står i kampstatistikken
+        Stem og tell — alt det viktige som IKKE står i kampstatistikken
       </p>
 
       <div className="space-y-4">
@@ -242,7 +180,7 @@ const Stats = () => {
           <SectionHeader
             icon={Vote}
             title="Avstemninger"
-            subtitle="Legg til lag og stem på dine favoritter!"
+            subtitle="Stem på dine favoritter!"
             open={openSections.polls}
             toggle={() => toggleSection("polls")}
           />
@@ -256,7 +194,6 @@ const Stats = () => {
                     <h3 className="mb-3 font-display text-base font-bold text-foreground">
                       {poll.question}
                     </h3>
-
                     <div className="space-y-2">
                       {poll.options.map((opt, oi) => {
                         const pct = totalVotes > 0 ? Math.round((opt.votes / totalVotes) * 100) : 0;
@@ -305,173 +242,152 @@ const Stats = () => {
           )}
         </div>
 
-        {/* ── SKADE-INDEKSEN ── */}
-        <div>
-          <SectionHeader
-            icon={Bandage}
-            title="Skade-indeksen 🩹"
-            subtitle="Voltaren-forbruk og overtråkk per lag"
-            open={openSections.injury}
-            toggle={() => toggleSection("injury")}
-          />
-          {openSections.injury && (
-            <div className="mt-3 space-y-3">
-              <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
-                <AddTeamInput
-                  existingTeams={injuries.map((i) => i.team)}
-                  onAdd={addInjuryTeam}
-                />
-              </div>
-              {injuries.length > 0 && (
-                <div className="overflow-x-auto rounded-xl border border-border bg-card shadow-sm">
-                  <table className="w-full text-sm">
-                    <thead>
-                      <tr className="border-b border-border bg-muted/30">
-                        <th className="px-4 py-3 text-left font-display font-bold text-foreground">Lag</th>
-                        <th className="px-4 py-3 text-center font-display font-bold text-foreground">Strekker</th>
-                        <th className="px-4 py-3 text-center font-display font-bold text-foreground">Overtråkk</th>
-                        <th className="px-4 py-3 text-center font-display font-bold text-foreground">Voltaren</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {injuries.map((inj) => (
-                        <tr key={inj.team} className="border-b border-border last:border-0">
-                          <td className="px-4 py-3 font-medium text-foreground">{inj.team}</td>
-                          <td className="px-4 py-3 text-center text-foreground">{inj.stretches}</td>
-                          <td className="px-4 py-3 text-center text-foreground">{inj.ankles}</td>
-                          <td className="px-4 py-3 text-center text-accent font-bold">{inj.voltaren}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-              {injuries.length === 0 && (
-                <p className="text-xs text-muted-foreground text-center py-4">Legg til lag for å starte skade-indeksen</p>
-              )}
-            </div>
-          )}
-        </div>
-
-        {/* ── DOMMER-KLAGING ── */}
+        {/* ── SUTREKOPPEN ── */}
         <div>
           <SectionHeader
             icon={Megaphone}
-            title="Dommer-klaging 🗣️"
-            subtitle="Trykk for å registrere en klage!"
-            open={openSections.ref}
-            toggle={() => toggleSection("ref")}
+            title="Sutrekoppen 😭"
+            subtitle="Stem på laget som klager mest!"
+            open={openSections.crybaby}
+            toggle={() => toggleSection("crybaby")}
           />
-          {openSections.ref && (
-            <div className="mt-3 space-y-3">
+          {openSections.crybaby && (
+            <div className="mt-3 space-y-2">
               <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
-                <AddTeamInput
-                  existingTeams={complaints.map((c) => c.team)}
-                  onAdd={addComplaintTeam}
-                />
-              </div>
-              {complaints.length > 0 ? (
-                <div className="space-y-2">
-                  {[...complaints]
-                    .sort((a, b) => b.complaints - a.complaints)
-                    .map((c) => (
+                {[...TEAMS]
+                  .sort((a, b) => cryVotes[b] - cryVotes[a])
+                  .map((team) => {
+                    const votes = cryVotes[team];
+                    const pct = totalCryVotes > 0 ? Math.round((votes / totalCryVotes) * 100) : 0;
+                    return (
                       <button
-                        key={c.team}
-                        onClick={() => incrementComplaint(c.team)}
-                        className="flex w-full items-center gap-4 rounded-xl border border-border bg-card px-5 py-4 shadow-sm transition-all hover:border-accent/50 active:scale-[0.98]"
+                        key={team}
+                        onClick={() => handleCryVote(team)}
+                        disabled={cryVoted}
+                        className={`flex w-full items-center gap-4 rounded-lg px-4 py-3 text-left transition-all ${
+                          cryVoted
+                            ? "cursor-default"
+                            : "hover:bg-muted/50 active:scale-[0.98]"
+                        }`}
                       >
-                        <span className="w-32 shrink-0 font-medium text-foreground text-sm text-left">
-                          {c.team}
+                        <span className="w-20 shrink-0 text-sm font-medium text-foreground">
+                          {team}
                         </span>
                         <div className="flex-1">
-                          <div className="h-4 overflow-hidden rounded-full bg-muted/50">
+                          <div className="h-3 overflow-hidden rounded-full bg-muted/50">
                             <div
                               className="h-full rounded-full bg-accent transition-all"
-                              style={{
-                                width: `${(c.complaints / maxComplaints) * 100}%`,
-                              }}
+                              style={{ width: `${(votes / maxCry) * 100}%` }}
                             />
                           </div>
                         </div>
-                        <span className="font-display text-lg font-bold text-accent">
-                          {c.complaints}
+                        <span className="w-12 text-right font-display text-sm font-bold text-accent">
+                          {cryVoted ? `${pct}%` : ""}
                         </span>
                       </button>
-                    ))}
-                  <p className="text-xs text-muted-foreground text-center">Trykk på et lag for å registrere en klage</p>
-                </div>
-              ) : (
-                <p className="text-xs text-muted-foreground text-center py-4">Legg til lag for å starte klage-tellingen</p>
-              )}
+                    );
+                  })}
+                {cryVoted && (
+                  <p className="mt-2 text-xs text-muted-foreground text-center">
+                    Du har stemt! {totalCryVotes} stemmer totalt
+                  </p>
+                )}
+                {!cryVoted && (
+                  <p className="mt-2 text-xs text-muted-foreground text-center">
+                    Trykk på et lag for å stemme
+                  </p>
+                )}
+              </div>
             </div>
           )}
         </div>
 
-        {/* ── SERVICE-ESS vs SERVICE-PRESS ── */}
+        {/* ── RETT-I-NETTET ── */}
         <div>
           <SectionHeader
             icon={Target}
-            title="Service-ess vs. Service-press 🎯"
-            subtitle="Trykk for å telle ess og nett-servar"
-            open={openSections.service}
-            toggle={() => toggleSection("service")}
+            title="Rett-i-nettet 🎯"
+            subtitle="Tell antall servar rett i nettet per lag"
+            open={openSections.intoNet}
+            toggle={() => toggleSection("intoNet")}
           />
-          {openSections.service && (
-            <div className="mt-3 space-y-3">
-              <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
-                <AddTeamInput
-                  existingTeams={service.map((s) => s.team)}
-                  onAdd={addServiceTeam}
-                />
+          {openSections.intoNet && (
+            <div className="mt-3">
+              <div className="rounded-xl border border-border bg-card shadow-sm divide-y divide-border">
+                {[...TEAMS]
+                  .sort((a, b) => intoNet[b] - intoNet[a])
+                  .map((team) => (
+                    <div
+                      key={team}
+                      className="flex items-center justify-between px-5 py-3"
+                    >
+                      <span className="text-sm font-medium text-foreground">{team}</span>
+                      <div className="flex items-center gap-3">
+                        <button
+                          onClick={() => adjustIntoNet(team, -1)}
+                          disabled={intoNet[team] === 0}
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-muted-foreground transition-all hover:bg-muted disabled:opacity-30"
+                        >
+                          <Minus className="h-4 w-4" />
+                        </button>
+                        <span className="w-8 text-center font-display text-lg font-bold text-foreground">
+                          {intoNet[team]}
+                        </span>
+                        <button
+                          onClick={() => adjustIntoNet(team, 1)}
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-accent transition-all hover:bg-accent/10"
+                        >
+                          <Plus className="h-4 w-4" />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
               </div>
-              {service.length > 0 ? (
-                <div className="overflow-x-auto rounded-xl border border-border bg-card shadow-sm">
-                  <table className="w-full text-sm">
-                    <thead>
-                      <tr className="border-b border-border bg-muted/30">
-                        <th className="px-4 py-3 text-left font-display font-bold text-foreground">Lag</th>
-                        <th className="px-4 py-3 text-center font-display font-bold text-foreground">Ess 🔥</th>
-                        <th className="px-4 py-3 text-center font-display font-bold text-foreground">I nettet 😬</th>
-                        <th className="px-4 py-3 text-center font-display font-bold text-foreground">Ratio</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {[...service]
-                        .sort((a, b) => b.aces / (b.intoNet || 1) - a.aces / (a.intoNet || 1))
-                        .map((s) => {
-                          const ratio = s.intoNet > 0 ? (s.aces / s.intoNet).toFixed(1) : s.aces > 0 ? "∞" : "–";
-                          return (
-                            <tr key={s.team} className="border-b border-border last:border-0">
-                              <td className="px-4 py-3 font-medium text-foreground">{s.team}</td>
-                              <td className="px-4 py-3 text-center">
-                                <button
-                                  onClick={() => incrementService(s.team, "aces")}
-                                  className="rounded bg-primary/10 px-3 py-1 font-bold text-primary hover:bg-primary/20 transition-colors"
-                                >
-                                  {s.aces}
-                                </button>
-                              </td>
-                              <td className="px-4 py-3 text-center">
-                                <button
-                                  onClick={() => incrementService(s.team, "intoNet")}
-                                  className="rounded bg-accent/10 px-3 py-1 font-bold text-accent hover:bg-accent/20 transition-colors"
-                                >
-                                  {s.intoNet}
-                                </button>
-                              </td>
-                              <td className="px-4 py-3 text-center font-display font-bold text-foreground">
-                                {ratio}
-                              </td>
-                            </tr>
-                          );
-                        })}
-                    </tbody>
-                  </table>
-                  <p className="px-4 py-2 text-xs text-muted-foreground">Trykk på tallene for å telle opp</p>
-                </div>
-              ) : (
-                <p className="text-xs text-muted-foreground text-center py-4">Legg til lag for å starte telling</p>
-              )}
+            </div>
+          )}
+        </div>
+
+        {/* ── SETTER-DUMP ── */}
+        <div>
+          <SectionHeader
+            icon={Flame}
+            title="Setter-dump 🏐"
+            subtitle="Antall setter-dumps per lag i turneringen"
+            open={openSections.setterDump}
+            toggle={() => toggleSection("setterDump")}
+          />
+          {openSections.setterDump && (
+            <div className="mt-3">
+              <div className="rounded-xl border border-border bg-card shadow-sm divide-y divide-border">
+                {[...TEAMS]
+                  .sort((a, b) => setterDumps[b] - setterDumps[a])
+                  .map((team) => (
+                    <div
+                      key={team}
+                      className="flex items-center justify-between px-5 py-3"
+                    >
+                      <span className="text-sm font-medium text-foreground">{team}</span>
+                      <div className="flex items-center gap-3">
+                        <button
+                          onClick={() => adjustSetterDump(team, -1)}
+                          disabled={setterDumps[team] === 0}
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-muted-foreground transition-all hover:bg-muted disabled:opacity-30"
+                        >
+                          <Minus className="h-4 w-4" />
+                        </button>
+                        <span className="w-8 text-center font-display text-lg font-bold text-foreground">
+                          {setterDumps[team]}
+                        </span>
+                        <button
+                          onClick={() => adjustSetterDump(team, 1)}
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-primary transition-all hover:bg-primary/10"
+                        >
+                          <Plus className="h-4 w-4" />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+              </div>
             </div>
           )}
         </div>

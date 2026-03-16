@@ -2,8 +2,8 @@ import { Link, useLocation } from "react-router-dom";
 
 const navItems = [
   { to: "/", label: "Hjem" },
-  { to: "/overheard", label: "Overhørt" },
   { to: "/stats", label: "Stats" },
+  { to: "/overheard", label: "Overhørt" },
 ];
 
 const TopNav = () => {
