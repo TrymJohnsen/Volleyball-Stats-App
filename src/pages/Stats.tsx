@@ -59,16 +59,16 @@ const Stats = () => {
   return (
     <div className="container py-8 pb-24">
       <h1 className="mb-1 font-display text-3xl font-bold text-foreground">
-        Fun Stats <span className="text-accent">🔥</span>
+        Stats
       </h1>
       <p className="mb-6 text-sm text-muted-foreground">
-        Stem og tell — alt det viktige som IKKE står i kampstatistikken
+        Legg inn stats
       </p>
 
       <div className="space-y-4">
         {/* AVSTEMNINGER */}
         <div>
-          <SectionHeader icon={Vote} title="Avstemninger" subtitle="Stem på dine favoritter!" open={openSections.polls} toggle={() => toggleSection("polls")} />
+          <SectionHeader icon={Vote} title="Avstemninger" subtitle="Stem på dine favoritter" open={openSections.polls} toggle={() => toggleSection("polls")} />
           {openSections.polls && (
             <div className="mt-3 space-y-4">
               {POLL_QUESTIONS.map((question) => {
@@ -117,7 +117,7 @@ const Stats = () => {
 
         {/* SUTREKOPPEN */}
         <div>
-          <SectionHeader icon={Megaphone} title="Sutrekoppen 😭" subtitle="Stem på laget som klager mest!" open={openSections.crybaby} toggle={() => toggleSection("crybaby")} />
+          <SectionHeader icon={Megaphone} title="Sutrekoppen" subtitle="Stem på laget som klager mest" open={openSections.crybaby} toggle={() => toggleSection("crybaby")} />
           {openSections.crybaby && (
             <div className="mt-3">
               <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
@@ -147,7 +147,7 @@ const Stats = () => {
 
         {/* RETT-I-NETTET */}
         <div>
-          <SectionHeader icon={Target} title="Rett-i-nettet 🎯" subtitle="Tell antall servar rett i nettet per lag" open={openSections.intoNet} toggle={() => toggleSection("intoNet")} />
+          <SectionHeader icon={Target} title="Rett-i-nettet" subtitle="Tell antall servar rett i nettet per lag" open={openSections.intoNet} toggle={() => toggleSection("intoNet")} />
           {openSections.intoNet && (
             <div className="mt-3">
               <div className="rounded-xl border border-border bg-card shadow-sm divide-y divide-border">
@@ -174,7 +174,7 @@ const Stats = () => {
 
         {/* SETTER-DUMP */}
         <div>
-          <SectionHeader icon={Flame} title="Setter-dump 🏐" subtitle="Antall setter-dumps per lag i turneringen" open={openSections.setterDump} toggle={() => toggleSection("setterDump")} />
+          <SectionHeader icon={Flame} title="Setter-dump" subtitle="Antall setter-dumps per lag i turneringen" open={openSections.setterDump} toggle={() => toggleSection("setterDump")} />
           {openSections.setterDump && (
             <div className="mt-3">
               <div className="rounded-xl border border-border bg-card shadow-sm divide-y divide-border">
@@ -201,17 +201,17 @@ const Stats = () => {
 
         {/* GLEMTE HELTER */}
         <div>
-          <SectionHeader icon={Trophy} title="Glemte helter 🏆" subtitle="Hall of Fame for de som vant utenfor banen" open={openSections.heroes} toggle={() => toggleSection("heroes")} />
+          <SectionHeader icon={Trophy} title="Glemte helter" subtitle="Hall of Fame for de som vant utenfor banen" open={openSections.heroes} toggle={() => toggleSection("heroes")} />
           {openSections.heroes && (
             <div className="mt-3 space-y-3">
               <form onSubmit={handleAddHero} className="rounded-xl border border-border bg-card p-5 shadow-sm">
-                <p className="mb-3 text-sm font-bold text-foreground">Nominer en glemt helt 🌟</p>
+                <p className="mb-3 text-sm font-bold text-foreground">Nominer en glemt helt</p>
                 <div className="space-y-2">
                   <input placeholder="Navn" value={heroForm.name} onChange={(e) => setHeroForm({ ...heroForm, name: e.target.value.slice(0, 50) })} maxLength={50}
                     className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" />
                   <input placeholder="Lag (valgfritt)" value={heroForm.team} onChange={(e) => setHeroForm({ ...heroForm, team: e.target.value.slice(0, 50) })} maxLength={50}
                     className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" />
-                  <input placeholder="Hvorfor er de en helt? 🎉" value={heroForm.reason} onChange={(e) => setHeroForm({ ...heroForm, reason: e.target.value.slice(0, 200) })} maxLength={200}
+                  <input placeholder="Hvorfor er de en helt?" value={heroForm.reason} onChange={(e) => setHeroForm({ ...heroForm, reason: e.target.value.slice(0, 200) })} maxLength={200}
                     className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" />
                   <button type="submit" disabled={!heroForm.name.trim() || !heroForm.reason.trim()}
                     className="flex w-full items-center justify-center gap-2 rounded-lg bg-accent py-2 text-sm font-bold text-accent-foreground transition-all hover:bg-accent/90 disabled:opacity-40 disabled:cursor-not-allowed">

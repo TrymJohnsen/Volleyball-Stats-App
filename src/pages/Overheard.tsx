@@ -46,9 +46,6 @@ const Overheard = () => {
         <MessageCircle className="h-8 w-8 text-primary" />
         <h1 className="font-display text-3xl font-bold text-foreground">Saga Overhørt</h1>
       </div>
-      <p className="mb-6 text-sm text-muted-foreground">
-        Hørte du noe morsomt? Del det med resten! 🤫
-      </p>
 
       {/* Submit form */}
       <form onSubmit={handleSubmit} className="mb-8 rounded-xl border border-border bg-card p-5 shadow-sm">

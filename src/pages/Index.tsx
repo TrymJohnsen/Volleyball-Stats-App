@@ -1,4 +1,4 @@
-import { BarChart3, Flame } from "lucide-react";
+import { BarChart3 } from "lucide-react";
 import { useStats } from "@/hooks/use-stats";
 import { POLL_QUESTIONS } from "@/lib/teams";
 
@@ -42,27 +42,27 @@ const Index = () => {
     for (const q of POLL_QUESTIONS) {
       const votes = data.pollVotes[q] || {};
       const entries = Object.entries(votes).map(([label, value]) => ({ label, value }));
-      charts.push({ title: q.replace(/\s*[^\w\s]*$/u, "").replace(/\?$/, ""), emoji: q.slice(-2), entries });
+      charts.push({ title: q.replace(/\s*[^\w\s]*$/u, "").replace(/\?$/, ""), emoji: "", entries });
     }
 
     // Sutrekoppen
     charts.push({
       title: "Sutrekoppen",
-      emoji: "😭",
+      emoji: "",
       entries: Object.entries(data.cryVotes).map(([label, value]) => ({ label, value })),
     });
 
     // Rett-i-nettet
     charts.push({
       title: "Rett-i-nettet",
-      emoji: "🎯",
+      emoji: "",
       entries: Object.entries(data.intoNet).map(([label, value]) => ({ label, value })),
     });
 
     // Setter-dump
     charts.push({
       title: "Setter-dump",
-      emoji: "🏐",
+      emoji: "",
       entries: Object.entries(data.setterDumps).map(([label, value]) => ({ label, value })),
     });
   }
@@ -72,10 +72,10 @@ const Index = () => {
       {/* Hero */}
       <div className="mb-10 text-center animate-fade-in">
         <h1 className="font-display text-5xl font-bold tracking-tight text-foreground md:text-7xl">
-          Holy <span className="text-accent">Gossip</span>
+          Holy <span className="text-accent">Heat</span>
         </h1>
         <p className="mt-3 text-sm text-muted-foreground">
-          Sagavoll Volleyballtreff · Alt som skjer utenfor banen 🔥
+          Treffet 26, the stats nobody asked for but everyone needed
         </p>
       </div>
 
@@ -93,12 +93,6 @@ const Index = () => {
         </div>
       )}
 
-      {/* Tagline */}
-      <div className="mt-12 flex items-center justify-center gap-2 text-muted-foreground">
-        <Flame className="h-4 w-4 text-accent" />
-        <p className="text-xs">Hva skjer egentlig på Sagavoll?</p>
-        <Flame className="h-4 w-4 text-accent" />
-      </div>
     </div>
   );
 };
