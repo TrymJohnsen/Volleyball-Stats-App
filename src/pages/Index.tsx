@@ -72,10 +72,10 @@ const Index = () => {
       {/* Hero */}
       <div className="mb-10 text-center animate-fade-in">
         <h1 className="font-display text-5xl font-bold tracking-tight text-foreground md:text-7xl">
-          Holy <span className="text-accent">Gossip</span>
+          Holy <span className="text-accent">Heat</span>
         </h1>
         <p className="mt-3 text-sm text-muted-foreground">
-          Sagavoll Volleyballtreff · Alt som skjer utenfor banen 🔥
+          Treffet 26, the stats nobody asked for but everyone needed
         </p>
       </div>
 
