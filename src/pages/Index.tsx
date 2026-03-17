@@ -55,7 +55,7 @@ const Index = () => {
     // Rett-i-nettet
     charts.push({
       title: "Rett-i-nettet",
-      emoji: "🎯",
+      emoji: "",
       entries: Object.entries(data.intoNet).map(([label, value]) => ({ label, value })),
     });
 
