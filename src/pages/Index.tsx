@@ -1,4 +1,4 @@
-import { BarChart3, Flame } from "lucide-react";
+import { BarChart3 } from "lucide-react";
 import { useStats } from "@/hooks/use-stats";
 import { POLL_QUESTIONS } from "@/lib/teams";
 
