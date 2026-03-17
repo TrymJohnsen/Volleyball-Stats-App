@@ -174,7 +174,7 @@ const Stats = () => {
 
         {/* SETTER-DUMP */}
         <div>
-          <SectionHeader icon={Flame} title="Setter-dump 🏐" subtitle="Antall setter-dumps per lag i turneringen" open={openSections.setterDump} toggle={() => toggleSection("setterDump")} />
+          <SectionHeader icon={Flame} title="Setter-dump" subtitle="Antall setter-dumps per lag i turneringen" open={openSections.setterDump} toggle={() => toggleSection("setterDump")} />
           {openSections.setterDump && (
             <div className="mt-3">
               <div className="rounded-xl border border-border bg-card shadow-sm divide-y divide-border">
