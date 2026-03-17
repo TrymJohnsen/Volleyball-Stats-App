@@ -117,7 +117,7 @@ const Stats = () => {
 
         {/* SUTREKOPPEN */}
         <div>
-          <SectionHeader icon={Megaphone} title="Sutrekoppen 😭" subtitle="Stem på laget som klager mest!" open={openSections.crybaby} toggle={() => toggleSection("crybaby")} />
+          <SectionHeader icon={Megaphone} title="Sutrekoppen" subtitle="Stem på laget som klager mest" open={openSections.crybaby} toggle={() => toggleSection("crybaby")} />
           {openSections.crybaby && (
             <div className="mt-3">
               <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
