@@ -1,5 +1,4 @@
-import { Link } from "react-router-dom";
-import { MessageCircle, BarChart3, Flame, Target, Megaphone } from "lucide-react";
+import { BarChart3, Flame } from "lucide-react";
 import { useStats } from "@/hooks/use-stats";
 import { POLL_QUESTIONS } from "@/lib/teams";
 
