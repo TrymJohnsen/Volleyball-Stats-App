@@ -1,33 +1,43 @@
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { MessageCircle, Send, Quote } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 interface QuoteEntry {
-  id: number;
+  id: string;
   text: string;
   author: string;
-  timestamp: Date;
+  created_at: string;
 }
 
 const Overheard = () => {
-  const [quotes, setQuotes] = useState<QuoteEntry[]>([
-    { id: 1, text: "Var det ute?! DEN VAR IKKJE UTE!", author: "Anonym", timestamp: new Date(2025, 2, 14, 11, 30) },
-    { id: 2, text: "Eg trur eg blokkerte meg sjølv der", author: "Anonym", timestamp: new Date(2025, 2, 14, 13, 15) },
-  ]);
+  const [quotes, setQuotes] = useState<QuoteEntry[]>([]);
+  const [loading, setLoading] = useState(true);
   const [newQuote, setNewQuote] = useState("");
   const [newAuthor, setNewAuthor] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const fetchQuotes = useCallback(async () => {
+    const { data } = await supabase
+      .from("quotes")
+      .select("*")
+      .order("created_at", { ascending: false });
+    setQuotes((data as QuoteEntry[]) || []);
+    setLoading(false);
+  }, []);
+
+  useEffect(() => {
+    fetchQuotes();
+  }, [fetchQuotes]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmedQuote = newQuote.trim().slice(0, 280);
-    const trimmedAuthor = newAuthor.trim().slice(0, 50);
+    const trimmedAuthor = newAuthor.trim().slice(0, 50) || "Anonym";
     if (!trimmedQuote) return;
 
-    setQuotes((prev) => [
-      { id: Date.now(), text: trimmedQuote, author: trimmedAuthor || "Anonym", timestamp: new Date() },
-      ...prev,
-    ]);
+    await supabase.from("quotes").insert({ text: trimmedQuote, author: trimmedAuthor });
     setNewQuote("");
     setNewAuthor("");
+    fetchQuotes();
   };
 
   return (
@@ -72,28 +82,32 @@ const Overheard = () => {
       </form>
 
       {/* Quotes list */}
-      <div className="space-y-4">
-        {quotes.map((q) => (
-          <div
-            key={q.id}
-            className="group relative rounded-xl border border-border bg-card p-5 shadow-sm transition-all hover:border-primary/30 hover:shadow-md"
-          >
-            <Quote className="absolute right-4 top-4 h-6 w-6 text-primary/15" />
-            <p className="mb-3 font-display text-lg font-semibold text-foreground leading-relaxed">
-              &ldquo;{q.text}&rdquo;
-            </p>
-            <div className="flex items-center justify-between text-sm text-muted-foreground">
-              <span>— {q.author}</span>
-              <span>
-                {q.timestamp.toLocaleDateString("nb-NO", { day: "numeric", month: "short" })}{" "}
-                {q.timestamp.toLocaleTimeString("nb-NO", { hour: "2-digit", minute: "2-digit" })}
-              </span>
+      {loading ? (
+        <p className="text-center text-sm text-muted-foreground">Laster sitater...</p>
+      ) : (
+        <div className="space-y-4">
+          {quotes.map((q) => (
+            <div
+              key={q.id}
+              className="group relative rounded-xl border border-border bg-card p-5 shadow-sm transition-all hover:border-primary/30 hover:shadow-md"
+            >
+              <Quote className="absolute right-4 top-4 h-6 w-6 text-primary/15" />
+              <p className="mb-3 font-display text-lg font-semibold text-foreground leading-relaxed">
+                &ldquo;{q.text}&rdquo;
+              </p>
+              <div className="flex items-center justify-between text-sm text-muted-foreground">
+                <span>— {q.author}</span>
+                <span>
+                  {new Date(q.created_at).toLocaleDateString("nb-NO", { day: "numeric", month: "short" })}{" "}
+                  {new Date(q.created_at).toLocaleTimeString("nb-NO", { hour: "2-digit", minute: "2-digit" })}
+                </span>
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
 
-      {quotes.length === 0 && (
+      {!loading && quotes.length === 0 && (
         <div className="py-12 text-center text-muted-foreground">
           <MessageCircle className="mx-auto mb-3 h-12 w-12 opacity-30" />
           <p className="font-display text-lg font-semibold">Ingen sitater ennå</p>
