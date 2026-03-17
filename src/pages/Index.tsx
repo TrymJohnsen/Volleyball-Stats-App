@@ -80,38 +80,9 @@ const Index = () => {
         </p>
       </div>
 
-      {/* Navigation cards */}
-      <div className="grid gap-4 md:grid-cols-2 max-w-xl mx-auto">
-        <Link
-          to="/overheard"
-          className="group flex items-start gap-4 rounded-xl border border-border bg-card p-6 shadow-sm transition-all hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5"
-        >
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary/20">
-            <MessageCircle className="h-6 w-6" />
-          </div>
-          <div>
-            <h2 className="font-display text-lg font-bold text-foreground">Saga Overhørt</h2>
-            <p className="text-xs text-muted-foreground">Hørte du noe morsomt? Del det med resten 🤫</p>
-          </div>
-        </Link>
-
-        <Link
-          to="/stats"
-          className="group flex items-start gap-4 rounded-xl border border-border bg-card p-6 shadow-sm transition-all hover:border-accent/50 hover:shadow-lg hover:shadow-accent/5"
-        >
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent transition-colors group-hover:bg-accent/20">
-            <BarChart3 className="h-6 w-6" />
-          </div>
-          <div>
-            <h2 className="font-display text-lg font-bold text-foreground">Fun Stats</h2>
-            <p className="text-xs text-muted-foreground">Stem, legg til lag, og se hvem som vinner 🏆</p>
-          </div>
-        </Link>
-      </div>
-
       {/* Bar Charts */}
-      {!loading && charts.some((c) => c.entries.some((e) => e.value > 0)) && (
-        <div className="mt-10 max-w-xl mx-auto">
+      {!loading && (
+        <div className="max-w-xl mx-auto">
           <h2 className="mb-4 font-display text-lg font-bold text-foreground flex items-center gap-2">
             <BarChart3 className="h-5 w-5 text-accent" /> Leaderboards
           </h2>
