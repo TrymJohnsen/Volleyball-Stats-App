@@ -3,7 +3,7 @@ import { useStats } from "@/hooks/use-stats";
 import { POLL_QUESTIONS } from "@/lib/teams";
 
 const BarChart = ({ title, emoji, entries }: { title: string; emoji: string; entries: { label: string; value: number }[] }) => {
-  const sorted = [...entries].filter((e) => e.value > 0).sort((a, b) => b.value - a.value).slice(0, 5);
+  const sorted = [...entries].filter((e) => e.value > 0).sort((a, b) => b.value - a.value).slice(0, 3);
   const max = sorted[0]?.value || 1;
   if (sorted.length === 0) return null;
 
