@@ -42,7 +42,7 @@ const Index = () => {
     for (const q of POLL_QUESTIONS) {
       const votes = data.pollVotes[q] || {};
       const entries = Object.entries(votes).map(([label, value]) => ({ label, value }));
-      charts.push({ title: q.replace(/\s*[^\w\s]*$/u, "").replace(/\?$/, ""), emoji: q.slice(-2), entries });
+      charts.push({ title: q.replace(/\s*[^\w\s]*$/u, "").replace(/\?$/, ""), emoji: "", entries });
     }
 
     // Sutrekoppen
