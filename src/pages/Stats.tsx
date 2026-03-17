@@ -205,7 +205,7 @@ const Stats = () => {
           {openSections.heroes && (
             <div className="mt-3 space-y-3">
               <form onSubmit={handleAddHero} className="rounded-xl border border-border bg-card p-5 shadow-sm">
-                <p className="mb-3 text-sm font-bold text-foreground">Nominer en glemt helt 🌟</p>
+                <p className="mb-3 text-sm font-bold text-foreground">Nominer en glemt helt</p>
                 <div className="space-y-2">
                   <input placeholder="Navn" value={heroForm.name} onChange={(e) => setHeroForm({ ...heroForm, name: e.target.value.slice(0, 50) })} maxLength={50}
                     className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" />
