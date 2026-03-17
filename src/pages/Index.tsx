@@ -93,12 +93,6 @@ const Index = () => {
         </div>
       )}
 
-      {/* Tagline */}
-      <div className="mt-12 flex items-center justify-center gap-2 text-muted-foreground">
-        <Flame className="h-4 w-4 text-accent" />
-        <p className="text-xs">Hva skjer egentlig på Sagavoll?</p>
-        <Flame className="h-4 w-4 text-accent" />
-      </div>
     </div>
   );
 };
