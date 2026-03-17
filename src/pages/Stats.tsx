@@ -201,7 +201,7 @@ const Stats = () => {
 
         {/* GLEMTE HELTER */}
         <div>
-          <SectionHeader icon={Trophy} title="Glemte helter 🏆" subtitle="Hall of Fame for de som vant utenfor banen" open={openSections.heroes} toggle={() => toggleSection("heroes")} />
+          <SectionHeader icon={Trophy} title="Glemte helter" subtitle="Hall of Fame for de som vant utenfor banen" open={openSections.heroes} toggle={() => toggleSection("heroes")} />
           {openSections.heroes && (
             <div className="mt-3 space-y-3">
               <form onSubmit={handleAddHero} className="rounded-xl border border-border bg-card p-5 shadow-sm">
