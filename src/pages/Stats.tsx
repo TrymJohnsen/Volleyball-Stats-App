@@ -178,7 +178,7 @@ const Stats = () => {
           {openSections.setterDump && (
             <div className="mt-3">
               <div className="rounded-xl border border-border bg-card shadow-sm divide-y divide-border">
-                {[...TEAMS].sort((a, b) => (data.setterDumps[b] || 0) - (data.setterDumps[a] || 0)).map((team) => (
+                {TEAMS.map((team) => (
                   <div key={team} className="flex items-center justify-between px-5 py-3">
                     <span className="text-sm font-medium text-foreground">{team}</span>
                     <div className="flex items-center gap-3">
