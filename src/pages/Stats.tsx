@@ -68,7 +68,7 @@ const Stats = () => {
       <div className="space-y-4">
         {/* AVSTEMNINGER */}
         <div>
-          <SectionHeader icon={Vote} title="Avstemninger" subtitle="Stem på dine favoritter!" open={openSections.polls} toggle={() => toggleSection("polls")} />
+          <SectionHeader icon={Vote} title="Avstemninger" subtitle="Stem på dine favoritter" open={openSections.polls} toggle={() => toggleSection("polls")} />
           {openSections.polls && (
             <div className="mt-3 space-y-4">
               {POLL_QUESTIONS.map((question) => {
