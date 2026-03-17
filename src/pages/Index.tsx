@@ -48,7 +48,7 @@ const Index = () => {
     // Sutrekoppen
     charts.push({
       title: "Sutrekoppen",
-      emoji: "😭",
+      emoji: "",
       entries: Object.entries(data.cryVotes).map(([label, value]) => ({ label, value })),
     });
 
