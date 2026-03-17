@@ -211,7 +211,7 @@ const Stats = () => {
                     className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" />
                   <input placeholder="Lag (valgfritt)" value={heroForm.team} onChange={(e) => setHeroForm({ ...heroForm, team: e.target.value.slice(0, 50) })} maxLength={50}
                     className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" />
-                  <input placeholder="Hvorfor er de en helt? 🎉" value={heroForm.reason} onChange={(e) => setHeroForm({ ...heroForm, reason: e.target.value.slice(0, 200) })} maxLength={200}
+                  <input placeholder="Hvorfor er de en helt?" value={heroForm.reason} onChange={(e) => setHeroForm({ ...heroForm, reason: e.target.value.slice(0, 200) })} maxLength={200}
                     className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring" />
                   <button type="submit" disabled={!heroForm.name.trim() || !heroForm.reason.trim()}
                     className="flex w-full items-center justify-center gap-2 rounded-lg bg-accent py-2 text-sm font-bold text-accent-foreground transition-all hover:bg-accent/90 disabled:opacity-40 disabled:cursor-not-allowed">

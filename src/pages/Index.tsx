@@ -62,7 +62,7 @@ const Index = () => {
     // Setter-dump
     charts.push({
       title: "Setter-dump",
-      emoji: "🏐",
+      emoji: "",
       entries: Object.entries(data.setterDumps).map(([label, value]) => ({ label, value })),
     });
   }

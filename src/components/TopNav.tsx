@@ -13,7 +13,7 @@ const TopNav = () => {
     <header className="sticky top-0 z-50 hidden border-b border-border bg-card/95 backdrop-blur md:block">
       <div className="container flex h-14 items-center justify-between">
         <Link to="/" className="font-display text-lg font-bold text-foreground">
-          Holy <span className="text-accent">Gossip</span>
+          Holy <span className="text-accent">Heat</span>
         </Link>
         <nav className="flex gap-1">
           {navItems.map(({ to, label }) => {
