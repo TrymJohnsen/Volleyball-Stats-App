@@ -59,10 +59,10 @@ const Stats = () => {
   return (
     <div className="container py-8 pb-24">
       <h1 className="mb-1 font-display text-3xl font-bold text-foreground">
-        Fun Stats <span className="text-accent">🔥</span>
+        Stats
       </h1>
       <p className="mb-6 text-sm text-muted-foreground">
-        Stem og tell — alt det viktige som IKKE står i kampstatistikken
+        Legg inn stats
       </p>
 
       <div className="space-y-4">
