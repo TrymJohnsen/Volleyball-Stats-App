@@ -147,7 +147,7 @@ const Stats = () => {
 
         {/* RETT-I-NETTET */}
         <div>
-          <SectionHeader icon={Target} title="Rett-i-nettet 🎯" subtitle="Tell antall servar rett i nettet per lag" open={openSections.intoNet} toggle={() => toggleSection("intoNet")} />
+          <SectionHeader icon={Target} title="Rett-i-nettet" subtitle="Tell antall servar rett i nettet per lag" open={openSections.intoNet} toggle={() => toggleSection("intoNet")} />
           {openSections.intoNet && (
             <div className="mt-3">
               <div className="rounded-xl border border-border bg-card shadow-sm divide-y divide-border">
