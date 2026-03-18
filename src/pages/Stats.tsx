@@ -32,7 +32,7 @@ const Stats = () => {
   const { data, loading, votedPolls, cryVoted, votePoll, voteCrybaby, adjustCounter, addHero } = useStats();
   const [heroForm, setHeroForm] = useState({ name: "", team: "", reason: "" });
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
-    polls: false, crybaby: false, intoNet: false, setterDump: false, heroes: false,
+    polls: true, crybaby: false, intoNet: false, setterDump: false, heroes: false,
   });
 
   const toggleSection = (key: string) =>
@@ -68,7 +68,7 @@ const Stats = () => {
       <div className="space-y-4">
         {/* AVSTEMNINGER */}
         <div>
-          <SectionHeader icon={Vote} title="Beste drakter" subtitle="Stem på laget med best drakter" open={openSections.polls} toggle={() => toggleSection("polls")} />
+          <SectionHeader icon={Vote} title="Avstemninger" subtitle="Stem på dine favoritter" open={openSections.polls} toggle={() => toggleSection("polls")} />
           {openSections.polls && (
             <div className="mt-3 space-y-4">
               {POLL_QUESTIONS.map((question) => {
