@@ -32,7 +32,7 @@ const Stats = () => {
   const { data, loading, votedPolls, cryVoted, votePoll, voteCrybaby, adjustCounter, addHero } = useStats();
   const [heroForm, setHeroForm] = useState({ name: "", team: "", reason: "" });
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
-    polls: true, crybaby: false, intoNet: false, setterDump: false, heroes: false,
+    polls: false, crybaby: false, intoNet: false, setterDump: false, heroes: false,
   });
 
   const toggleSection = (key: string) =>
