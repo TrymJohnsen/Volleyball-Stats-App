@@ -66,18 +66,18 @@ const Stats = () => {
       </p>
 
       <div className="space-y-4">
-        {/* AVSTEMNINGER */}
-        <div>
-          <SectionHeader icon={Vote} title="Avstemninger" subtitle="Stem på dine favoritter" open={openSections.polls} toggle={() => toggleSection("polls")} />
-          {openSections.polls && (
-            <div className="mt-3 space-y-4">
-              {POLL_QUESTIONS.map((question) => {
-                const votes = data.pollVotes[question] || {};
-                const totalVotes = Object.values(votes).reduce((s, v) => s + v, 0);
-                const hasVoted = !!votedPolls[question];
-                return (
-                  <div key={question} className="rounded-xl border border-border bg-card p-5 shadow-sm">
-                    <h3 className="mb-3 font-display text-base font-bold text-foreground">{question}</h3>
+        {/* BESTE DRAKTER */}
+        {(() => {
+          const question = "Beste drakter";
+          const votes = data.pollVotes[question] || {};
+          const totalVotes = Object.values(votes).reduce((s, v) => s + v, 0);
+          const hasVoted = !!votedPolls[question];
+          return (
+            <div>
+              <SectionHeader icon={Vote} title="Beste drakter" subtitle="Stem p\u00e5 laget med best drakter" open={openSections.polls} toggle={() => toggleSection("polls")} />
+              {openSections.polls && (
+                <div className="mt-3">
+                  <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
                     <div className="space-y-2">
                       {TEAMS.map((team) => {
                         const v = votes[team] || 0;
@@ -98,7 +98,7 @@ const Stats = () => {
                               <div className="absolute inset-y-0 left-0 bg-accent/10 transition-all" style={{ width: `${pct}%` }} />
                             )}
                             <span className="relative z-10 flex items-center justify-between">
-                              <span>{team}{isSelected && " ✓"}</span>
+                              <span>{team}{isSelected && " \u2713"}</span>
                               {hasVoted && <span className="text-xs text-muted-foreground">{pct}%</span>}
                             </span>
                           </button>
@@ -109,11 +109,11 @@ const Stats = () => {
                       <p className="mt-2 text-xs text-muted-foreground">{totalVotes} stemmer totalt</p>
                     )}
                   </div>
-                );
-              })}
+                </div>
+              )}
             </div>
-          )}
-        </div>
+          );
+        })()}
 
         {/* SUTREKOPPEN */}
         <div>
