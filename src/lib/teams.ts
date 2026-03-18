@@ -12,7 +12,5 @@ export const TEAMS = [
 ];
 
 export const POLL_QUESTIONS = [
-  "Beste drakter? 👕",
-  "Helgens mest kreative oppvarming? 🤸",
-  "Årets comeback? 🔥",
+  "Beste drakter",
 ];
