@@ -28,9 +28,14 @@ const SectionHeader = ({
   </button>
 );
 
+const ADMIN_CODE = "david";
+
 const Stats = () => {
   const { data, loading, votedPolls, cryVoted, votePoll, voteCrybaby, adjustCounter, addHero } = useStats();
   const [heroForm, setHeroForm] = useState({ name: "", team: "", reason: "" });
+  const [unlocked, setUnlocked] = useState(false);
+  const [codeInput, setCodeInput] = useState("");
+  const [codeError, setCodeError] = useState(false);
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
     polls: true, fairplay: false, crybaby: false, intoNet: false, setterDump: false, heroes: false,
   });
