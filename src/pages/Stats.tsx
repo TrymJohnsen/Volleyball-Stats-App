@@ -74,7 +74,7 @@ const Stats = () => {
           const hasVoted = !!votedPolls[question];
           return (
             <div>
-              <SectionHeader icon={Vote} title="Beste drakter" subtitle="Stem p\u00e5 laget med best drakter" open={openSections.polls} toggle={() => toggleSection("polls")} />
+              <SectionHeader icon={Vote} title="Beste drakter" subtitle="Stem på laget med best drakter" open={openSections.polls} toggle={() => toggleSection("polls")} />
               {openSections.polls && (
                 <div className="mt-3">
                   <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
@@ -84,30 +84,63 @@ const Stats = () => {
                         const pct = totalVotes > 0 ? Math.round((v / totalVotes) * 100) : 0;
                         const isSelected = votedPolls[question] === team;
                         return (
-                          <button
-                            key={team}
-                            onClick={() => votePoll(question, team)}
-                            disabled={hasVoted}
+                          <button key={team} onClick={() => votePoll(question, team)} disabled={hasVoted}
                             className={`relative w-full overflow-hidden rounded-lg border px-4 py-3 text-left text-sm font-medium transition-all ${
                               isSelected ? "border-accent bg-accent/10 text-accent"
                                 : hasVoted ? "border-border bg-muted/30 text-foreground"
                                 : "border-border bg-background text-foreground hover:border-primary/50"
-                            }`}
-                          >
-                            {hasVoted && (
-                              <div className="absolute inset-y-0 left-0 bg-accent/10 transition-all" style={{ width: `${pct}%` }} />
-                            )}
+                            }`}>
+                            {hasVoted && <div className="absolute inset-y-0 left-0 bg-accent/10 transition-all" style={{ width: `${pct}%` }} />}
                             <span className="relative z-10 flex items-center justify-between">
-                              <span>{team}{isSelected && " \u2713"}</span>
+                              <span>{team}{isSelected && " ✓"}</span>
                               {hasVoted && <span className="text-xs text-muted-foreground">{pct}%</span>}
                             </span>
                           </button>
                         );
                       })}
                     </div>
-                    {hasVoted && totalVotes > 0 && (
-                      <p className="mt-2 text-xs text-muted-foreground">{totalVotes} stemmer totalt</p>
-                    )}
+                    {hasVoted && totalVotes > 0 && <p className="mt-2 text-xs text-muted-foreground">{totalVotes} stemmer totalt</p>}
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })()}
+
+        {/* FAIRPLAY */}
+        {(() => {
+          const question = "Fairplay";
+          const votes = data.pollVotes[question] || {};
+          const totalVotes = Object.values(votes).reduce((s, v) => s + v, 0);
+          const hasVoted = !!votedPolls[question];
+          return (
+            <div>
+              <SectionHeader icon={Heart} title="Fairplay" subtitle="Stem på laget med best fairplay" open={openSections.fairplay} toggle={() => toggleSection("fairplay")} />
+              {openSections.fairplay && (
+                <div className="mt-3">
+                  <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
+                    <div className="space-y-2">
+                      {TEAMS.map((team) => {
+                        const v = votes[team] || 0;
+                        const pct = totalVotes > 0 ? Math.round((v / totalVotes) * 100) : 0;
+                        const isSelected = votedPolls[question] === team;
+                        return (
+                          <button key={team} onClick={() => votePoll(question, team)} disabled={hasVoted}
+                            className={`relative w-full overflow-hidden rounded-lg border px-4 py-3 text-left text-sm font-medium transition-all ${
+                              isSelected ? "border-accent bg-accent/10 text-accent"
+                                : hasVoted ? "border-border bg-muted/30 text-foreground"
+                                : "border-border bg-background text-foreground hover:border-primary/50"
+                            }`}>
+                            {hasVoted && <div className="absolute inset-y-0 left-0 bg-accent/10 transition-all" style={{ width: `${pct}%` }} />}
+                            <span className="relative z-10 flex items-center justify-between">
+                              <span>{team}{isSelected && " ✓"}</span>
+                              {hasVoted && <span className="text-xs text-muted-foreground">{pct}%</span>}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {hasVoted && totalVotes > 0 && <p className="mt-2 text-xs text-muted-foreground">{totalVotes} stemmer totalt</p>}
                   </div>
                 </div>
               )}
