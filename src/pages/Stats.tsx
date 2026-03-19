@@ -40,6 +40,15 @@ const Stats = () => {
     polls: true, fairplay: false, crybaby: false, intoNet: false, setterDump: false, heroes: false,
   });
 
+  const handleUnlock = () => {
+    if (codeInput.trim().toLowerCase() === ADMIN_CODE) {
+      setUnlocked(true);
+      setCodeError(false);
+    } else {
+      setCodeError(true);
+    }
+  };
+
   const toggleSection = (key: string) =>
     setOpenSections((prev) => ({ ...prev, [key]: !prev[key] }));
 
