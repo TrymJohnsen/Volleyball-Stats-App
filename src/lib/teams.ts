@@ -13,4 +13,5 @@ export const TEAMS = [
 
 export const POLL_QUESTIONS = [
   "Beste drakter",
+  "Fairplay",
 ];
