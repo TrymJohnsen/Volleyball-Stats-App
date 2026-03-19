@@ -75,9 +75,34 @@ const Stats = () => {
       <h1 className="mb-1 font-display text-3xl font-bold text-foreground">
         Stats
       </h1>
-      <p className="mb-6 text-sm text-muted-foreground">
+      <p className="mb-4 text-sm text-muted-foreground">
         Legg inn stats
       </p>
+
+      {/* Admin unlock for counters */}
+      {!unlocked ? (
+        <div className="mb-6 flex items-center gap-2">
+          <Lock className="h-4 w-4 text-muted-foreground" />
+          <input
+            type="password"
+            placeholder="Kode for redigering..."
+            value={codeInput}
+            onChange={(e) => { setCodeInput(e.target.value.slice(0, 20)); setCodeError(false); }}
+            onKeyDown={(e) => e.key === "Enter" && handleUnlock()}
+            className="rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground w-56"
+            maxLength={20}
+          />
+          <button onClick={handleUnlock} className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90">
+            Lås opp
+          </button>
+          {codeError && <span className="text-sm text-destructive">Feil kode</span>}
+        </div>
+      ) : (
+        <div className="mb-6 flex items-center gap-2 text-sm text-accent font-medium">
+          <Unlock className="h-4 w-4" />
+          Admin-modus – du kan redigere tellere
+        </div>
+      )}
 
       <div className="space-y-4">
         {/* BESTE DRAKTER */}
