@@ -258,15 +258,19 @@ const Stats = () => {
                   <div key={team} className="flex items-center justify-between px-5 py-3">
                     <span className="text-sm font-medium text-foreground">{team}</span>
                     <div className="flex items-center gap-3">
-                      <button onClick={() => adjustCounter(team, "setter_dump", -1)} disabled={(data.setterDumps[team] || 0) === 0}
-                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-muted-foreground transition-all hover:bg-muted disabled:opacity-30">
-                        <Minus className="h-4 w-4" />
-                      </button>
+                      {unlocked && (
+                        <button onClick={() => adjustCounter(team, "setter_dump", -1)} disabled={(data.setterDumps[team] || 0) === 0}
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-muted-foreground transition-all hover:bg-muted disabled:opacity-30">
+                          <Minus className="h-4 w-4" />
+                        </button>
+                      )}
                       <span className="w-8 text-center font-display text-lg font-bold text-foreground">{data.setterDumps[team] || 0}</span>
-                      <button onClick={() => adjustCounter(team, "setter_dump", 1)}
-                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-primary transition-all hover:bg-primary/10">
-                        <Plus className="h-4 w-4" />
-                      </button>
+                      {unlocked && (
+                        <button onClick={() => adjustCounter(team, "setter_dump", 1)}
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-primary transition-all hover:bg-primary/10">
+                          <Plus className="h-4 w-4" />
+                        </button>
+                      )}
                     </div>
                   </div>
                 ))}
