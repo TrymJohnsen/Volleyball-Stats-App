@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
   Vote, Megaphone, Target, Trophy, ThumbsUp, Plus, Minus,
-  ChevronDown, ChevronUp, Flame, Heart,
+  ChevronDown, ChevronUp, Flame, Heart, Lock, Unlock,
 } from "lucide-react";
 import { TEAMS, POLL_QUESTIONS } from "@/lib/teams";
 import { useStats } from "@/hooks/use-stats";
@@ -28,12 +28,26 @@ const SectionHeader = ({
   </button>
 );
 
+const ADMIN_CODE = "david";
+
 const Stats = () => {
   const { data, loading, votedPolls, cryVoted, votePoll, voteCrybaby, adjustCounter, addHero } = useStats();
   const [heroForm, setHeroForm] = useState({ name: "", team: "", reason: "" });
+  const [unlocked, setUnlocked] = useState(false);
+  const [codeInput, setCodeInput] = useState("");
+  const [codeError, setCodeError] = useState(false);
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
     polls: true, fairplay: false, crybaby: false, intoNet: false, setterDump: false, heroes: false,
   });
+
+  const handleUnlock = () => {
+    if (codeInput.trim().toLowerCase() === ADMIN_CODE) {
+      setUnlocked(true);
+      setCodeError(false);
+    } else {
+      setCodeError(true);
+    }
+  };
 
   const toggleSection = (key: string) =>
     setOpenSections((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -61,9 +75,34 @@ const Stats = () => {
       <h1 className="mb-1 font-display text-3xl font-bold text-foreground">
         Stats
       </h1>
-      <p className="mb-6 text-sm text-muted-foreground">
+      <p className="mb-4 text-sm text-muted-foreground">
         Legg inn stats
       </p>
+
+      {/* Admin unlock for counters */}
+      {!unlocked ? (
+        <div className="mb-6 flex items-center gap-2">
+          <Lock className="h-4 w-4 text-muted-foreground" />
+          <input
+            type="password"
+            placeholder="Kode for redigering..."
+            value={codeInput}
+            onChange={(e) => { setCodeInput(e.target.value.slice(0, 20)); setCodeError(false); }}
+            onKeyDown={(e) => e.key === "Enter" && handleUnlock()}
+            className="rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground w-56"
+            maxLength={20}
+          />
+          <button onClick={handleUnlock} className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90">
+            Lås opp
+          </button>
+          {codeError && <span className="text-sm text-destructive">Feil kode</span>}
+        </div>
+      ) : (
+        <div className="mb-6 flex items-center gap-2 text-sm text-accent font-medium">
+          <Unlock className="h-4 w-4" />
+          Admin-modus – du kan redigere tellere
+        </div>
+      )}
 
       <div className="space-y-4">
         {/* BESTE DRAKTER */}
@@ -188,15 +227,19 @@ const Stats = () => {
                   <div key={team} className="flex items-center justify-between px-5 py-3">
                     <span className="text-sm font-medium text-foreground">{team}</span>
                     <div className="flex items-center gap-3">
-                      <button onClick={() => adjustCounter(team, "into_net", -1)} disabled={(data.intoNet[team] || 0) === 0}
-                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-muted-foreground transition-all hover:bg-muted disabled:opacity-30">
-                        <Minus className="h-4 w-4" />
-                      </button>
+                      {unlocked && (
+                        <button onClick={() => adjustCounter(team, "into_net", -1)} disabled={(data.intoNet[team] || 0) === 0}
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-muted-foreground transition-all hover:bg-muted disabled:opacity-30">
+                          <Minus className="h-4 w-4" />
+                        </button>
+                      )}
                       <span className="w-8 text-center font-display text-lg font-bold text-foreground">{data.intoNet[team] || 0}</span>
-                      <button onClick={() => adjustCounter(team, "into_net", 1)}
-                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-accent transition-all hover:bg-accent/10">
-                        <Plus className="h-4 w-4" />
-                      </button>
+                      {unlocked && (
+                        <button onClick={() => adjustCounter(team, "into_net", 1)}
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-accent transition-all hover:bg-accent/10">
+                          <Plus className="h-4 w-4" />
+                        </button>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -215,15 +258,19 @@ const Stats = () => {
                   <div key={team} className="flex items-center justify-between px-5 py-3">
                     <span className="text-sm font-medium text-foreground">{team}</span>
                     <div className="flex items-center gap-3">
-                      <button onClick={() => adjustCounter(team, "setter_dump", -1)} disabled={(data.setterDumps[team] || 0) === 0}
-                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-muted-foreground transition-all hover:bg-muted disabled:opacity-30">
-                        <Minus className="h-4 w-4" />
-                      </button>
+                      {unlocked && (
+                        <button onClick={() => adjustCounter(team, "setter_dump", -1)} disabled={(data.setterDumps[team] || 0) === 0}
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-muted-foreground transition-all hover:bg-muted disabled:opacity-30">
+                          <Minus className="h-4 w-4" />
+                        </button>
+                      )}
                       <span className="w-8 text-center font-display text-lg font-bold text-foreground">{data.setterDumps[team] || 0}</span>
-                      <button onClick={() => adjustCounter(team, "setter_dump", 1)}
-                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-primary transition-all hover:bg-primary/10">
-                        <Plus className="h-4 w-4" />
-                      </button>
+                      {unlocked && (
+                        <button onClick={() => adjustCounter(team, "setter_dump", 1)}
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-primary transition-all hover:bg-primary/10">
+                          <Plus className="h-4 w-4" />
+                        </button>
+                      )}
                     </div>
                   </div>
                 ))}
