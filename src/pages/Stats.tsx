@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
   Vote, Megaphone, Target, Trophy, ThumbsUp, Plus, Minus,
-  ChevronDown, ChevronUp, Flame,
+  ChevronDown, ChevronUp, Flame, Heart,
 } from "lucide-react";
 import { TEAMS, POLL_QUESTIONS } from "@/lib/teams";
 import { useStats } from "@/hooks/use-stats";
