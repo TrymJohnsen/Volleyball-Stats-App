@@ -4,8 +4,9 @@
 <img width="1890" height="948" alt="image" src="https://github.com/user-attachments/assets/06a78c29-a743-4b81-939a-6d68db984f53" />
 
 ## Kort beskrivelse
-Dette er en enkel nettside laget i forbindelse med det årlige Volleyballtreffet på Sagavoll Folkehøgskole. 
+Dette er en enkel nettside laget i forbindelse med det årlige Volleyballtreffet på Sagavoll. 
 Målet var å teste hvor lett det er å sette opp en digital løsning for å samle inn stemmer og enkel statistikk under et arrangement.
+Arrangementet varte over en helg, og turneringen hadde 36 påmeldte lag med rundt 400 deltakere totalt.
 
 ---
 
