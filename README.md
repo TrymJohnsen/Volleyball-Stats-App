@@ -1,73 +1,50 @@
-# Welcome to your Lovable project
+# 🏐 Volleyball Stats app
 
-## Project info
+**URL**: https://holyheat.lovable.app/ 
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Kort beskrivelse
+Dette er en enkel nettside laget i forbindelse med det årlige Volleyballtreffet på Sagavoll Folkehøgskole. 
+Målet var å teste hvor lett det er å sette opp en digital løsning for å samle inn stemmer og enkel statistikk under et arrangement.
 
-## How can I edit this code?
+---
 
-There are several ways of editing your application.
+## Bakgrunn
+På tidligere arrangementer ble stemmer og resultater ofte håndtert manuelt, noe som fungerte greit, men var litt upraktisk.
 
-**Use Lovable**
+Jeg ville prøve å lage en veldig enkel løsning og se:
+- hvor raskt det går å få noe opp og kjøre  
+- om folk faktisk tar det i bruk  
+- hva som fungerer i praksis 
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+---
 
-Changes made via Lovable will be committed automatically to this repo.
+## Løsning
+Nettsiden ble satt opp med lovable med fokus på å være så enkel som mulig å bruke.
 
-**Use your preferred IDE**
+Det viktigste var:
+- lav terskel for å delta  
+- rask registrering av stemmer  
+- enkel oversikt over resultater  
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+---
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## Resultat
+Under arrangementet som varte over Lørdag-Søndag ble løsningen faktisk brukt:
 
-Follow these steps:
+- rundt 170 besøkende totalt  
+- ca. 400 sidevisninger  
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+---
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+## Videre tanker
+Dette var mest et lite eksperiment for å forstå hvordan det er å lansere noe og se om folk faktisk bruker det.
 
-# Step 3: Install the necessary dependencies.
-npm i
+Kunne vært interessant å videreutvikle med:
+- bedre oversikt over data  
+- mer strukturert lagring av resultater  
+- evt. sanntidsoppdateringer  
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+---
 
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## Kommentar
+Dette prosjektet er ikke laget for å være teknisk avansert, men for å teste en idé raskt i praksis.
