@@ -1,6 +1,7 @@
 # 🏐 Volleyball Stats app
 
 **URL**: https://holyheat.lovable.app/ 
+<img width="1890" height="948" alt="image" src="https://github.com/user-attachments/assets/06a78c29-a743-4b81-939a-6d68db984f53" />
 
 ## Kort beskrivelse
 Dette er en enkel nettside laget i forbindelse med det årlige Volleyballtreffet på Sagavoll Folkehøgskole. 
