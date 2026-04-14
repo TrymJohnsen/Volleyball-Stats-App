@@ -48,4 +48,4 @@ Kunne vært interessant å videreutvikle med:
 ---
 
 ## Kommentar
-Dette prosjektet er ikke laget for å være teknisk avansert, men for å teste en idé raskt i praksis.
+Dette prosjektet er ikke laget for å være teknisk, men for å teste en idé raskt i praksis.
